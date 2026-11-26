@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mukesh Kumar Gupta - Senior Civil Engineer portfolio">
+<title>Mukesh Kumar Gupta | Senior Civil Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--bg:#050d18;--card:rgba(18,38,60,.72);--accent:#36d6c2;--accent2:#4f9cff;--muted:#b7c6d6;--border:rgba(255,255,255,.14);--shadow:0 15px 40px rgba(0,0,0,.35)}
+body.light{--bg:#eef4fa;--card:rgba(255,255,255,.85);--muted:#38485a;--border:rgba(0,0,0,.12);--shadow:0 15px 40px rgba(0,0,0,.12);color:#0b1b2b}
+body{color:white;font-family:Inter,sans-serif;overflow-x:hidden;
+background:linear-gradient(rgba(5,13,24,.90),rgba(5,13,24,.94)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80') center/cover fixed no-repeat;transition:background .5s,color .5s}
+body.light{background:linear-gradient(rgba(238,244,250,.93),rgba(238,244,250,.96)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80') center/cover fixed no-repeat}
+body.light h1,body.light h2{color:#0b1b2b}
+body.light header{background:rgba(255,255,255,.88)}
+body.light nav a{color:#0b1b2b}
+body.light input,body.light textarea{background:#fff;color:#0b1b2b}
+
+#loader{position:fixed;inset:0;background:#050d18;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px;transition:opacity .7s,visibility .7s}
+#loader.hide{opacity:0;visibility:hidden}
+.cube-wrap{width:70px;height:70px;perspective:400px}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cubeSpin 3s linear infinite}
+.cube span{position:absolute;width:70px;height:70px;border:2px solid var(--accent);background:rgba(54,214,194,.12)}
+.cube span:nth-child(1){transform:translateZ(35px)}
+.cube span:nth-child(2){transform:rotateY(90deg) translateZ(35px)}
+.cube span:nth-child(3){transform:rotateY(180deg) translateZ(35px)}
+.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(35px)}
+.cube span:nth-child(5){transform:rotateX(90deg) translateZ(35px)}
+.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(35px)}
+@keyframes cubeSpin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.loader-text{letter-spacing:6px;font-size:12px;color:var(--accent);font-weight:700}
+.loader-bar{width:200px;height:3px;background:#ffffff20;border-radius:3px;overflow:hidden}
+.loader-bar div{height:100%;width:0;background:var(--accent);animation:loadBar 1.6s forwards}
+@keyframes loadBar{to{width:100%}}
+
+#bgCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.bg-glow{position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(130px);opacity:.22;z-index:-1;pointer-events:none}
+.glow1{background:var(--accent);top:-180px;left:-120px;animation:move1 18s infinite alternate}
+.glow2{background:var(--accent2);bottom:-220px;right:-150px;animation:move2 22s infinite alternate}
+@keyframes move1{to{transform:translate(140px,120px) scale(1.25)}}
+@keyframes move2{to{transform:translate(-160px,-100px) scale(1.3)}}
+#cursor{position:fixed;width:28px;height:28px;border-radius:50%;background:var(--accent);filter:blur(12px);opacity:.55;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s}
+#cursor.big{width:70px;height:70px;opacity:.28}
+@media(hover:none){#cursor{display:none}}
+
+header{position:fixed;top:0;width:100%;z-index:1000;padding:16px 8%;background:rgba(7,21,37,.78);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}
+.logo{font-size:25px;font-weight:800;color:var(--accent);letter-spacing:1px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:13px;position:relative;transition:.3s}
+nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--accent);transition:.3s}
+nav a:hover,nav a.active{color:var(--accent)}
+nav a:hover::after,nav a.active::after{width:100%}
+#themeBtn{background:none;border:1px solid var(--border);color:inherit;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;transition:.3s}
+#themeBtn:hover{border-color:var(--accent);transform:rotate(25deg)}
+.menu{display:none;background:none;color:inherit;border:0;font-size:25px;cursor:pointer}
+
+section{padding:110px 9%;position:relative}
+.tag{color:var(--accent);letter-spacing:3px;font-size:12px;font-weight:800}
+h1{font-size:clamp(40px,6vw,70px);line-height:1.1;margin:22px 0}
+h1 span,.accent{color:var(--accent)}
+h2{margin-bottom:15px}
+p{color:var(--muted);line-height:1.8}
+.heading{text-align:center;margin-bottom:45px}
+.heading h2{font-size:38px}
+.heading h2::after{content:"";display:block;width:70px;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin:14px auto 0;border-radius:4px}
+
+.btn{display:inline-block;padding:14px 24px;background:linear-gradient(135deg,var(--accent),#2ec5b2);color:#04121f;border-radius:8px;text-decoration:none;font-weight:800;margin:18px 10px 0 0;border:0;cursor:pointer;transition:.25s;box-shadow:0 10px 25px rgba(54,214,194,.25);font-size:14px}
+.btn:hover{transform:translateY(-5px) scale(1.04);background:white;box-shadow:0 18px 35px rgba(54,214,194,.35)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);box-shadow:none}
+.btn.ghost:hover{background:var(--accent);color:#04121f}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;padding-top:140px;perspective:1200px;
+background:linear-gradient(90deg,rgba(5,13,24,.93),rgba(5,13,24,.70)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat}
+body.light .hero{background:linear-gradient(90deg,rgba(238,244,250,.95),rgba(238,244,250,.75)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat}
+.hero-left{transform-style:preserve-3d;animation:heroFloat 6s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.typed-line{font-size:22px;font-weight:600;margin-bottom:14px;min-height:34px}
+.typed-line span{color:var(--accent)}
+.cursor-blink{display:inline-block;width:2px;height:24px;background:var(--accent);margin-left:4px;vertical-align:middle;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.social-row{margin-top:26px;display:flex;gap:12px}
+.social-row a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;text-decoration:none;font-size:18px;background:var(--card);transition:.3s}
+.social-row a:hover{background:var(--accent);transform:translateY(-6px) rotate(8deg)}
+
+.profile{text-align:center;perspective:1000px;transition:transform .2s}
+.profile-inner{position:relative;width:320px;height:320px;margin:auto;border-radius:50%;transform-style:preserve-3d;animation:profile3d 8s ease-in-out infinite}
+@keyframes profile3d{0%,100%{transform:rotateY(-8deg) rotateX(3deg)}50%{transform:rotateY(8deg) rotateX(-3deg)}}
+.profile-inner::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dashed var(--accent);animation:spin 16s linear infinite}
+.profile-inner::after{content:"";position:absolute;inset:-28px;border-radius:50%;border:1px solid var(--accent2);opacity:.5;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.profile img{width:320px;height:320px;object-fit:cover;object-position:center top;border-radius:50%;border:4px solid var(--accent);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 50px rgba(54,214,194,.35);background:#11263c}
+.badge{position:absolute;background:var(--card);border:1px solid var(--accent);border-radius:30px;padding:7px 14px;font-size:12px;font-weight:700;backdrop-filter:blur(10px);animation:badgeFloat 4s ease-in-out infinite;z-index:3}
+.badge.b1{top:10px;left:-60px}
+.badge.b2{bottom:40px;right:-70px;animation-delay:1.2s}
+.badge.b3{bottom:-10px;left:-30px;animation-delay:2.2s}
+@keyframes badgeFloat{50%{transform:translateY(-10px)}}
+.scroll-down{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);width:26px;height:44px;border:2px solid var(--accent);border-radius:20px}
+.scroll-down::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;background:var(--accent);border-radius:4px;animation:wheel 1.6s infinite}
+@keyframes wheel{to{opacity:0;transform:translateY(16px)}}
+
+.box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;backdrop-filter:blur(14px);transform-style:preserve-3d;transition:transform .3s ease,box-shadow .35s,border-color .35s;box-shadow:var(--shadow)}
+.box:hover{border-color:var(--accent);box-shadow:0 25px 60px rgba(0,0,0,.45),0 0 35px rgba(54,214,194,.22)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.box h3{color:var(--accent);margin:10px 0}
+.box p{font-size:14px}
+.date{font-size:12px;color:var(--accent);font-weight:bold}
+.stat{text-align:center}
+.stat strong{display:block;color:var(--accent);font-size:38px}
+
+.timeline{position:relative;max-width:900px;margin:auto}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),var(--accent2));transform:translateX(-50%);border-radius:3px}
+.t-item{position:relative;width:50%;padding:0 40px 40px 0}
+.t-item:nth-child(even){margin-left:50%;padding:0 0 40px 40px}
+.t-item::after{content:"";position:absolute;top:24px;right:-9px;width:18px;height:18px;border-radius:50%;background:var(--accent);border:4px solid var(--bg);box-shadow:0 0 18px var(--accent)}
+.t-item:nth-child(even)::after{right:auto;left:-9px}
+
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.filter-btn{padding:9px 18px;border-radius:30px;background:var(--card);border:1px solid var(--border);color:inherit;cursor:pointer;font-size:13px;font-weight:600;transition:.3s}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);color:#04121f;border-color:var(--accent)}
+.project{padding:0;overflow:hidden}
+.project img{width:100%;height:190px;object-fit:cover;transition:.6s}
+.project:hover img{transform:scale(1.12);filter:brightness(.85)}
+.project-info{padding:22px}
+.project.hidden{display:none}
+
+.skill{text-align:center}
+.skill .icon{font-size:36px;transition:.4s}
+.skill:hover .icon{transform:translateZ(35px) scale(1.2)}
+.bars{max-width:850px;margin:50px auto 0}
+.bar{margin-bottom:22px}
+.bar-top{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+.bar-track{height:10px;background:#ffffff1c;border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px var(--accent)}
+
+.showcase{display:flex;justify-content:center;align-items:center;height:300px;perspective:900px;margin-top:30px}
+.rotor{position:relative;width:160px;height:160px;transform-style:preserve-3d;animation:rotor 18s linear infinite}
+.rotor .face{position:absolute;width:160px;height:160px;border:2px solid var(--accent);border-radius:14px;background:rgba(54,214,194,.10);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:14px;text-align:center;gap:6px}
+.rotor .face i{font-style:normal;font-size:34px}
+.f1{transform:rotateY(0deg) translateZ(230px)}
+.f2{transform:rotateY(60deg) translateZ(230px)}
+.f3{transform:rotateY(120deg) translateZ(230px)}
+.f4{transform:rotateY(180deg) translateZ(230px)}
+.f5{transform:rotateY(240deg) translateZ(230px)}
+.f6{transform:rotateY(300deg) translateZ(230px)}
+@keyframes rotor{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(360deg)}}
+.showcase:hover .rotor{animation-play-state:paused}
+
+.step-no{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04121f;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+
+.faq-item{margin-bottom:14px;cursor:pointer}
+.faq-q{display:flex;justify-content:space-between;font-weight:700;gap:12px}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-a{max-height:200px;margin-top:10px}
+.faq-item.open .plus{transform:rotate(45deg)}
+.plus{transition:.3s;color:var(--accent);font-size:20px;line-height:1}
+
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px}
+form{background:var(--card);padding:28px;border-radius:16px;border:1px solid var(--border);backdrop-filter:blur(14px)}
+input,textarea{width:100%;padding:14px;margin:10px 0;background:rgba(7,21,37,.85);border:1px solid #3a546e;color:white;border-radius:8px;font:inherit;transition:.3s}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 18px rgba(54,214,194,.25);outline:none}
+
+footer{text-align:center;padding:35px;background:rgba(17,38,60,.78);color:var(--muted);border-top:1px solid var(--border)}
+#toTop{position:fixed;right:24px;bottom:90px;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:#04121f;font-size:20px;font-weight:800;cursor:pointer;opacity:0;visibility:hidden;transition:.3s;z-index:1500}
+#toTop.show{opacity:1;visibility:visible}
+.wa-float{position:fixed;right:24px;bottom:24px;width:54px;height:54px;border-radius:50%;background:#25d366;color:white;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;z-index:1500;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 22px rgba(37,211,102,0)}}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,100px);background:var(--accent);color:#04121f;padding:12px 22px;border-radius:30px;font-weight:700;font-size:14px;transition:.4s;z-index:9000}
+#toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(50px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{opacity:1;transform:translateY(0)}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:2000;width:0;box-shadow:0 0 12px var(--accent)}
+
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}.badge.b1{left:-20px}.badge.b2{right:-20px}}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;text-align:center}
+.social-row{justify-content:center}
+.grid{grid-template-columns:repeat(2,1fr)}
+.contact{grid-template-columns:1fr}
+.timeline::before{left:12px}
+.t-item,.t-item:nth-child(even){width:100%;margin-left:0;padding:0 0 34px 42px}
+.t-item::after,.t-item:nth-child(even)::after{left:3px;right:auto}
+}
+@media(max-width:620px){
+header{padding:14px 5%}
+.menu{display:block}
+nav{display:none;position:absolute;top:62px;left:0;width:100%;background:#11263c;padding:22px;flex-direction:column;text-align:center}
+nav.active{display:flex}
+section{padding:85px 6%}
+.grid,.grid2,.grid4{grid-template-columns:1fr}
+.profile-inner,.profile img{width:240px;height:240px}
+.heading h2{font-size:29px}
+.badge{display:none}
+.rotor{transform:scale(.6)}
+.rotor .face{width:130px;height:130px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+  <div class="cube-wrap"><div class="cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+  <div class="loader-text">BUILDING PORTFOLIO</div>
+  <div class="loader-bar"><div></div></div>
+</div>
+
+<canvas id="bgCanvas"></canvas>
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
+<div id="cursor"></div>
+<div id="progress"></div>
+<div id="toast"></div>
+
+<header>
+  <div class="logo">MUKESH.</div>
+  <button class="menu" id="menu" aria-label="Menu">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <button id="themeBtn" aria-label="Toggle theme">🌙</button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-left reveal">
+    <div class="tag">CIVIL ENGINEERING PROFESSIONAL</div>
+    <h1>Mukesh Kumar <span>Gupta</span></h1>
+    <div class="typed-line">I am a <span id="typed"></span><i class="cursor-blink"></i></div>
+    <p>B.Tech qualified Civil Engineering professional with 8+ years of experience in Civil Construction, Infrastructure and Oil &amp; Gas industry projects. Experienced in project execution, pipeline construction, planning, quality control and site supervision.</p>
+    <a href="#contact" class="btn">Contact Me</a>
+    <a href="mailto:mk3419947@gmail.com" class="btn ghost">Email Me</a>
+    <a href="assets/Mukesh_Kumar_Gupta_CV.pdf" class="btn ghost" download>Download CV</a>
+    <div class="social-row">
+      <a href="mailto:mk3419947@gmail.com" title="Email">✉️</a>
+      <a href="tel:+918178993270" title="Call">📞</a>
+      <a href="https://wa.me/918178993270" target="_blank" title="WhatsApp">💬</a>
+    </div>
+  </div>
+
+  <div class="profile reveal">
+    <div class="profile-inner">
+      <span class="badge b1">🏗️ 8+ Years</span>
+      <span class="badge b2">🛢️ Oil &amp; Gas</span>
+      <span class="badge b3">✅ QA/QC</span>
+      <img id="photo" src="assets/profile.jpg"
+        onerror="this.src='https://placehold.co/320x320/11263c/36d6c2?text=Mukesh+Gupta'"
+        alt="Mukesh Kumar Gupta">
+    </div>
+  </div>
+
+  <div class="scroll-down"></div>
+</section>
+
+<section id="about">
+  <div class="heading reveal"><div class="tag">ABOUT ME</div><h2>Professional Summary</h2></div>
+  <div class="box reveal">
+    <p>I am Mukesh Kumar Gupta, a Civil Engineering professional with more than 8 years of experience in Civil Construction, Infrastructure and Oil &amp; Gas projects. I have hands-on experience in project designing, engineering, execution, planning, inspection, site supervision and quality management.<br><br>My professional responsibilities include drawings, documentation, billing, BOQ estimation, quantity measurement, project coordination, pipeline construction, pre-commissioning and commissioning activities.</p>
+  </div>
+  <div class="grid4" style="margin-top:28px">
+    <div class="box stat reveal"><strong class="counter" data-target="8">0</strong><p>Years Experience</p></div>
+    <div class="box stat reveal"><strong class="counter" data-target="5">0</strong><p>Major Project Entries</p></div>
+    <div class="box stat reveal"><strong class="counter" data-target="3">0</strong><p>Major Client Organizations</p></div>
+    <div class="box stat reveal"><strong class="counter" data-target="4">0</strong><p>Companies Worked With</p></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="heading reveal"><div class="tag">CAREER JOURNEY</div><h2>Professional Experience</h2></div>
+  <div class="timeline">
+    <div class="t-item reveal">
+      <div class="box">
+        <div class="date">JUNE 2021 – PRESENT</div>
+        <h3>Ace Pipeline Infrastructure Contracts Pvt. Ltd.</h3>
+        <p><b>Senior Civil Engineer / Project Engineer (Civil)</b></p>
+        <p>Project execution, pipeline construction, planning, monitoring, quality assurance, DPR, RFI, BBS, quantity measurement and client coordination.</p>
+      </div>
+    </div>
+    <div class="t-item reveal">
+      <div class="box">
+        <div class="date">NOVEMBER 2020 – MAY 2021</div>
+        <h3>Nutan Constructions</h3>
+        <p><b>Senior Civil Engineer</b></p>
+        <p>Civil construction, site supervision and project execution.</p>
+      </div>
+    </div>
+    <div class="t-item reveal">
+      <div class="box">
+        <div class="date">APRIL 2019 – NOVEMBER 2020</div>
+        <h3>Raj Construction Pvt. Ltd.</h3>
+        <p><b>Civil Engineer</b></p>
+        <p>Construction activities and site engineering.</p>
+      </div>
+    </div>
+    <div class="t-item reveal">
+      <div class="box">
+        <div class="date">AUGUST 2017 – MARCH 2019</div>
+        <h3>VVS Construction Pvt. Ltd.</h3>
+        <p><b>Civil Engineer</b></p>
+        <p>Building construction, raft foundation, roofing, flooring, plumbing and boundary wall works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="heading reveal"><div class="tag">PROJECT PORTFOLIO</div><h2>Major Projects</h2><p>Projects and responsibilities mentioned in my CV.</p></div>
+  <div class="filters reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="oilgas">Oil &amp; Gas</button>
+    <button class="filter-btn" data-filter="building">Buildings</button>
+    <button class="filter-btn" data-filter="road">Roads &amp; Piles</button>
+  </div>
+  <div class="grid" id="projectGrid">
+    <div class="box project reveal" data-cat="building">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800" alt="Sikka Karnam">
+      <div class="project-info">
+        <span class="date">VVS CONSTRUCTION</span>
+        <h3>Sikka Karnam</h3>
+        <p>Real estate and commercial building construction, raft foundation, roofing, flooring, tile work, plumbing, boundary wall and civil activities.</p>
+      </div>
+    </div>
+    <div class="box project reveal" data-cat="oilgas building">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800" alt="Gorakhpur Spur Line Part-D">
+      <div class="project-info">
+        <span class="date">GAIL INDIA LTD. | MECON</span>
+        <h3>Gorakhpur Spur Line Part-D</h3>
+        <p>Control Room Building, false flooring, cable trench, road, process area, boundary wall and cold flare works.</p>
+      </div>
+    </div>
+    <div class="box project reveal" data-cat="oilgas road">
+      <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800" alt="PMBPL Patna">
+      <div class="project-info">
+        <span class="date">IOCL</span>
+        <h3>PMBPL Patna</h3>
+        <p>MDF and VFD Building, DMC Pile, WBM Road, Pile Cap, Boundary Wall and other civil activities.</p>
+      </div>
+    </div>
+    <div class="box project reveal" data-cat="oilgas road building">
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800" alt="DHPL Part-A">
+      <div class="project-info">
+        <span class="date">GAIL INDIA LTD. | EIL</span>
+        <h3>DHPL Part-A</h3>
+        <p>Control Room Building, road, process area, boundary wall, cold flare, metering skid, DMC pile, raft foundation and pile cap.</p>
+      </div>
+    </div>
+    <div class="box project reveal" data-cat="oilgas road">
+      <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=800" alt="MRPL Project">
+      <div class="project-info">
+        <span class="date">BPCL REFINERY MUMBAI | EIL</span>
+        <h3>MRPL Project</h3>
+        <p>Concrete road, structure bridge, road construction and DMC pile works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="heading reveal"><div class="tag">MY EXPERTISE</div><h2>Core Competencies</h2></div>
+  <div class="showcase reveal">
+    <div class="rotor">
+      <div class="face f1"><i>📐</i>Design</div>
+      <div class="face f2"><i>🏗️</i>Construction</div>
+      <div class="face f3"><i>📊</i>Planning</div>
+      <div class="face f4"><i>✅</i>QA/QC</div>
+      <div class="face f5"><i>🛢️</i>Pipeline</div>
+      <div class="face f6"><i>🚀</i>Commissioning</div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:40px">
+    <div class="box skill reveal"><div class="icon">📐</div><h3>Civil Design</h3><p>Structural and architectural drawing interpretation.</p></div>
+    <div class="box skill reveal"><div class="icon">🏗️</div><h3>Construction</h3><p>Site execution and construction supervision.</p></div>
+    <div class="box skill reveal"><div class="icon">📊</div><h3>Project Planning</h3><p>Planning, scheduling and monitoring.</p></div>
+    <div class="box skill reveal"><div class="icon">📋</div><h3>BOQ &amp; Billing</h3><p>Quantity estimation, billing and documentation.</p></div>
+    <div class="box skill reveal"><div class="icon">✅</div><h3>QA/QC</h3><p>Quality assurance, inspection and test plans.</p></div>
+    <div class="box skill reveal"><div class="icon">🛢️</div><h3>Pipeline Construction</h3><p>Trenching, lowering, backfilling and restoration.</p></div>
+    <div class="box skill reveal"><div class="icon">🖥️</div><h3>AutoCAD</h3><p>Engineering drawings and drafting.</p></div>
+    <div class="box skill reveal"><div class="icon">📈</div><h3>MS Excel &amp; Word</h3><p>Reports, calculations and project documentation.</p></div>
+    <div class="box skill reveal"><div class="icon">⚙️</div><h3>SAP &amp; Outlook</h3><p>Project management and communication tools.</p></div>
+    <div class="box skill reveal"><div class="icon">🧪</div><h3>Testing</h3><p>Cube test, slump test and pile testing documentation.</p></div>
+    <div class="box skill reveal"><div class="icon">👷</div><h3>Site Management</h3><p>Site teams, contractors and coordination.</p></div>
+    <div class="box skill reveal"><div class="icon">🚀</div><h3>Commissioning</h3><p>Pre-commissioning and commissioning activities.</p></div>
+  </div>
+  <div class="bars">
+    <div class="bar reveal"><div class="bar-top"><span>Site Execution</span><span>90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+    <div class="bar reveal"><div class="bar-top"><span>Pipeline Construction</span><span>88%</span></div><div class="bar-track"><div class="bar-fill" data-w="88"></div></div></div>
+    <div class="bar reveal"><div class="bar-top"><span>QA/QC &amp; Inspection</span><span>85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+    <div class="bar reveal"><div class="bar-top"><span>BOQ, Billing &amp; Measurement</span><span>87%</span></div><div class="bar-track"><div class="bar-fill" data-w="87"></div></div></div>
+    <div class="bar reveal"><div class="bar-top"><span>AutoCAD &amp; Drawings</span><span>80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="heading reveal"><div class="tag">HOW I WORK</div><h2>Project Execution Process</h2></div>
+  <div class="grid4">
+    <div class="box reveal"><div class="step-no">1</div><h3>Planning</h3><p>Drawing study, BOQ, quantity measurement and scheduling.</p></div>
+    <div class="box reveal"><div class="step-no">2</div><h3>Execution</h3><p>Site supervision, contractor coordination and daily progress reports.</p></div>
+    <div class="box reveal"><div class="step-no">3</div><h3>Quality Control</h3><p>Inspection, RFI, cube and slump tests, and documentation.</p></div>
+    <div class="box reveal"><div class="step-no">4</div><h3>Handover</h3><p>Billing, pre-commissioning, commissioning and closure.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="heading reveal"><div class="tag">PERSONAL PROFILE</div><h2>Languages &amp; Details</h2></div>
+  <div class="grid2">
+    <div class="box reveal"><h3>Languages</h3><p>English</p><p>Hindi</p></div>
+    <div class="box reveal"><h3>Professional Interests</h3><p>Civil Construction</p><p>Infrastructure Development</p><p>Oil &amp; Gas Projects</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="heading reveal"><div class="tag">QUICK ANSWERS</div><h2>Frequently Asked</h2></div>
+  <div style="max-width:850px;margin:auto">
+    <div class="box faq-item reveal">
+      <div class="faq-q"><span>What type of projects do you handle?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>Civil construction, infrastructure and Oil &amp; Gas projects, including pipeline civil works, control room buildings, roads and pile works.</p></div>
+    </div>
+    <div class="box faq-item reveal">
+      <div class="faq-q"><span>Are you open to new opportunities?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>Yes. Please use the contact form, email or WhatsApp to share the role and project details.</p></div>
+    </div>
+    <div class="box faq-item reveal">
+      <div class="faq-q"><span>Which languages do you speak?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>English and Hindi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="heading reveal"><div class="tag">GET IN TOUCH</div><h2>Contact Me</h2><p>For professional opportunities and project enquiries.</p></div>
+  <div class="contact">
+    <div class="reveal">
+      <div class="box"><h3>Email Address</h3><p><a class="accent" href="mailto:mk3419947@gmail.com">mk3419947@gmail.com</a></p></div><br>
+      <div class="box"><h3>Phone Number</h3><p><a class="accent" href="tel:+918178993270">+91 8178993270</a></p></div><br>
+      <div class="box"><h3>Alternate Phone</h3><p><a class="accent" href="tel:+918285810677">+91 8285810677</a></p></div><br>
+      <div class="box"><h3>WhatsApp</h3><a class="accent" href="https://wa.me/918178993270" target="_blank">Send WhatsApp Message →</a></div>
+    </div>
+    <form class="reveal" action="https://formsubmit.co/mk3419947@gmail.com" method="POST">
+      <h3 class="accent">Send a Message</h3>
+      <input type="hidden" name="_subject" value="New Civil Engineer Portfolio Enquiry">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="text" name="subject" placeholder="Subject" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button class="btn" type="submit">Send Message →</button>
+      <p style="font-size:11px;margin-top:12px">First-time FormSubmit email activation is required.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="year"></span> Mukesh Kumar Gupta | Senior Civil Engineer</p>
+  <p>Professional Civil Engineering Portfolio</p>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+<a class="wa-float" href="https://wa.me/918178993270" target="_blank" aria-label="WhatsApp">💬</a>
+
+<script>
+window.addEventListener("load", () => {
+  setTimeout(() => document.getElementById("loader").classList.add("hide"), 1700);
+});
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+const menu = $("#menu");
+const nav = $("#nav");
+menu.addEventListener("click", () => nav.classList.toggle("active"));
+$$("nav a").forEach(a => a.addEventListener("click", () => nav.classList.remove("active")));
+
+const themeBtn = $("#themeBtn");
+if (localStorage.getItem("theme") === "light"){
+  document.body.classList.add("light");
+  themeBtn.textContent = "☀️";
+}
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  const light = document.body.classList.contains("light");
+  themeBtn.textContent = light ? "☀️" : "🌙";
+  localStorage.setItem("theme", light ? "light" : "dark");
+});
+
+const words = ["Senior Civil Engineer", "Pipeline Construction Expert", "Project Engineer (Civil)", "QA/QC Professional"];
+let wi = 0, ci = 0, deleting = false;
+function typeLoop(){
+  const word = words[wi];
+  $("#typed").textContent = word.substring(0, ci);
+  if (!deleting && ci < word.length){ ci++; setTimeout(typeLoop, 90); }
+  else if (!deleting){ deleting = true; setTimeout(typeLoop, 1400); }
+  else if (ci > 0){ ci--; setTimeout(typeLoop, 45); }
+  else { deleting = false; wi = (wi + 1) % words.length; setTimeout(typeLoop, 300); }
+}
+typeLoop();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: .12});
+$$(".reveal").forEach(el => observer.observe(el));
+
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = Number(el.dataset.target);
+    let current = 0;
+    const step = Math.max(1, Math.ceil(target / 50));
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target){ current = target; clearInterval(timer); }
+      el.textContent = current + "+";
+    }, 40);
+    counterObserver.unobserve(el);
+  });
+}, {threshold: .5});
+$$(".counter").forEach(el => counterObserver.observe(el));
+
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.style.width = entry.target.dataset.w + "%";
+    barObserver.unobserve(entry.target);
+  });
+}, {threshold: .4});
+$$(".bar-fill").forEach(el => barObserver.observe(el));
+
+$$(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $$(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const f = btn.dataset.filter;
+    $$(".project").forEach(p => {
+      const show = f === "all" || p.dataset.cat.split(" ").includes(f);
+      p.classList.toggle("hidden", !show);
+    });
+  });
+});
+
+$$(".faq-item").forEach(item => item.addEventListener("click", () => item.classList.toggle("open")));
+
+const sections = [...$$("section[id]")];
+window.addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("#progress").style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+  $("#toTop").classList.toggle("show", scrollY > 600);
+  let current = "home";
+  sections.forEach(s => { if (scrollY >= s.offsetTop - 200) current = s.id; });
+  $$("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+});
+$("#toTop").addEventListener("click", () => scrollTo({top: 0, behavior: "smooth"}));
+
+const cursor = $("#cursor");
+document.addEventListener("mousemove", e => {
+  cursor.style.left = e.clientX + "px";
+  cursor.style.top = e.clientY + "px";
+});
+$$(".btn,.box,a,input,textarea,button").forEach(el => {
+  el.addEventListener("mouseenter", () => cursor.classList.add("big"));
+  el.addEventListener("mouseleave", () => cursor.classList.remove("big"));
+});
+
+$$(".box").forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const r = card.getBoundingClientRect();
+    const ry = ((e.clientX - r.left) / r.width - .5) * 12;
+    const rx = ((e.clientY - r.top) / r.height - .5) * -12;
+    card.style.transform = `perspective(900px) rotateY(${ry}deg) rotateX(${rx}deg) translateY(-8px) scale(1.02)`;
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "perspective(900px) rotateY(0) rotateX(0) translateY(0) scale(1)";
+  });
+});
+
+$(".hero").addEventListener("mousemove", e => {
+  const x = (e.clientX / innerWidth - .5) * 14;
+  const y = (e.clientY / innerHeight - .5) * 14;
+  $(".profile").style.transform = `translate(${x}px, ${y}px)`;
+});
+
+const canvas = $("#bgCanvas");
+const ctx = canvas.getContext("2d");
+let particles = [];
+function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+resize();
+addEventListener("resize", resize);
+for (let i = 0; i < 70; i++){
+  particles.push({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: Math.random() * 2.2 + 1,
+    dx: (Math.random() - .5) * .5, dy: (Math.random() - .5) * .5,
+    o: Math.random() * .6 + .2
+  });
+}
+function animate(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, i) => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(54,214,194,${p.o})`;
+    ctx.fill();
+    for (let j = i + 1; j < particles.length; j++){
+      const q = particles[j];
+      const d = Math.hypot(p.x - q.x, p.y - q.y);
+      if (d < 110){
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(54,214,194,${.14 * (1 - d / 110)})`;
+        ctx.stroke();
+      }
+    }
+    p.x += p.dx; p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+$("form").addEventListener("submit", () => toast("Sending your message..."));
+$("#year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
